@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="my homelab: three servers, atlas, hermes and orion, form one k3s cluster over a tailscale mesh. github drives it through argo cd, cloudflare tunnels bring traffic to traefik, and secrets come from infisical." xmlns:c2pa="http://c2pa.org/manifest">
+  <style>
+    .panel { fill: #f6f8fa; stroke: #d0d7de; }
+    .node { fill: #ffffff; stroke: #d0d7de; }
+    .frame { fill: none; stroke: #d0d7de; stroke-dasharray: 4 6; }
+    .pill { fill: #ffffff; stroke: #d0d7de; }
+    .legend-bg { fill: #f6f8fa; }
+    .title { fill: #1f2328; font: 700 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sub { fill: #8c959f; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.5px; }
+    .key { fill: #8c959f; font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .val { fill: #57606a; font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .ptxt { fill: #57606a; font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 1px; }
+    .label { fill: #8c959f; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 2px; }
+    .tag { fill: none; stroke: #d0d7de; }
+    .tagt { fill: #8c959f; font: 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 1px; }
+    .wire { stroke: #d0d7de; }
+    .cg { fill: #8250df; } .sg { stroke: #8250df; }
+    .cc { fill: #f38020; } .sc { stroke: #f38020; }
+    .ci { fill: #bf8700; } .si { stroke: #bf8700; }
+    .ct { fill: #0969da; } .st { stroke: #0969da; }
+    .ok { fill: #1a7f37; } .rok { fill: none; stroke: #1a7f37; }
+    .stream { stroke-width: 2; stroke-dasharray: 8 10; animation: stream 0.9s linear infinite; }
+    .glow { stroke-width: 7; opacity: 0.16; }
+    .mesh { stroke-width: 2.4; stroke-dasharray: 0 9; stroke-linecap: round; animation: dots 0.6s linear infinite; }
+    .mesh.rev { animation-direction: reverse; opacity: 0.55; }
+    .sweep { fill: none; stroke-width: 1.5; stroke-dasharray: 90 2160; animation: sweep 9s linear infinite; opacity: 0.7; }
+    @keyframes stream { to { stroke-dashoffset: -18; } }
+    @keyframes dots { to { stroke-dashoffset: -9; } }
+    @keyframes sweep { to { stroke-dashoffset: -2250; } }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #0d1117; stroke: #30363d; }
+      .node { fill: #161b22; stroke: #30363d; }
+      .frame { stroke: #30363d; }
+      .pill { fill: #161b22; stroke: #30363d; }
+      .legend-bg { fill: #0d1117; }
+      .title { fill: #e6edf3; }
+      .sub, .key, .label, .tagt { fill: #6e7681; }
+      .val, .ptxt { fill: #8b949e; }
+      .tag { stroke: #30363d; }
+      .wire { stroke: #21262d; }
+      .cg { fill: #a371f7; } .sg { stroke: #a371f7; }
+      .cc { fill: #fb8c2e; } .sc { stroke: #fb8c2e; }
+      .ci { fill: #e3b341; } .si { stroke: #e3b341; }
+      .ct { fill: #79c0ff; } .st { stroke: #79c0ff; }
+      .ok { fill: #3fb950; } .rok { stroke: #3fb950; }
+    }
+  </style>
+
+  <defs>
+    <path id="p-git" d="M 170 134 L 170 177"/>
+    <path id="p-cf"  d="M 500 134 L 500 177"/>
+    <path id="p-inf" d="M 830 134 L 830 177"/>
+  </defs>
+
+  <rect class="panel" x="0.5" y="0.5" width="999" height="399" rx="14"/>
+  <text class="label" x="36" y="44"><tspan class="ct">●</tspan> MY HOMELAB</text>
+  <text class="sub" x="964" y="44" text-anchor="end">3 servers · 1 cluster · all in git</text>
+
+  <!-- cluster frame -->
+  <rect class="frame" x="30" y="190" width="940" height="180" rx="12"/>
+  <rect class="sweep st" x="30" y="190" width="940" height="180" rx="12"/>
+
+  <!-- wires from the outside world into the cluster -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <use href="#p-git" class="wire"/><use href="#p-cf" class="wire"/><use href="#p-inf" class="wire"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <use href="#p-git" class="stream glow sg"/><use href="#p-git" class="stream sg"/>
+    <use href="#p-cf" class="stream glow sc" style="animation-delay:-0.4s"/><use href="#p-cf" class="stream sc" style="animation-delay:-0.4s"/>
+    <use href="#p-inf" class="stream glow si" style="animation-delay:-0.8s"/><use href="#p-inf" class="stream si" style="animation-delay:-0.8s"/>
+  </g>
+
+  <!-- sources -->
+  <rect class="node" x="60" y="70" width="220" height="64" rx="10"/>
+  <text class="title" x="82" y="98">github</text>
+  <text class="sub" x="82" y="119">gitops · ci runners</text>
+  <circle class="cg" cx="256" cy="92" r="4"/>
+
+  <rect class="node" x="390" y="70" width="220" height="64" rx="10"/>
+  <text class="title" x="412" y="98">cloudflare</text>
+  <text class="sub" x="412" y="119">public traffic · tunnels</text>
+  <circle class="cc" cx="586" cy="92" r="4"/>
+
+  <rect class="node" x="720" y="70" width="220" height="64" rx="10"/>
+  <text class="title" x="742" y="98">infisical</text>
+  <text class="sub" x="742" y="119">secret store</text>
+  <circle class="ci" cx="916" cy="92" r="4"/>
+
+  <!-- entry points on the cluster edge -->
+  <rect class="pill" x="115" y="177" width="110" height="26" rx="13"/>
+  <circle class="cg" cx="132" cy="190" r="3"/>
+  <text class="ptxt" x="178" y="194" text-anchor="middle">ARGO CD</text>
+
+  <rect class="pill" x="445" y="177" width="110" height="26" rx="13"/>
+  <circle class="cc" cx="462" cy="190" r="3"/>
+  <text class="ptxt" x="508" y="194" text-anchor="middle">TRAEFIK</text>
+
+  <rect class="pill" x="740" y="177" width="180" height="26" rx="13"/>
+  <circle class="ci" cx="757" cy="190" r="3"/>
+  <text class="ptxt" x="838" y="194" text-anchor="middle">EXTERNAL SECRETS</text>
+
+  <!-- tailscale mesh between the servers -->
+  <g fill="none">
+    <path class="wire" stroke-width="3" stroke-linecap="round" d="M 320 286 L 370 286"/>
+    <path class="wire" stroke-width="3" stroke-linecap="round" d="M 630 286 L 680 286"/>
+    <path class="mesh st" d="M 320 286 L 370 286"/>
+    <path class="mesh rev st" d="M 320 286 L 370 286"/>
+    <path class="mesh st" d="M 630 286 L 680 286" style="animation-delay:-0.3s"/>
+    <path class="mesh rev st" d="M 630 286 L 680 286" style="animation-delay:-0.2s"/>
+  </g>
+
+  <!-- atlas -->
+  <rect class="node" x="60" y="236" width="260" height="100" rx="10"/>
+  <text class="title" x="82" y="268">atlas</text>
+  <rect class="tag" x="148" y="254" width="70" height="18" rx="9"/>
+  <text class="tagt" x="183" y="267" text-anchor="middle">runners</text>
+  <text class="key" x="82" y="296">cpu</text><text class="val" x="122" y="296">threadripper pro</text>
+  <text class="key" x="82" y="318">gpu</text><text class="val" x="122" y="318">rtx pro 4000 blackwell</text>
+  <circle class="ok" cx="296" cy="262" r="4"/>
+  <circle class="rok" cx="296" cy="262" r="4" stroke-width="1.2"><animate attributeName="r" values="4;12" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.8s" repeatCount="indefinite"/></circle>
+
+  <!-- hermes -->
+  <rect class="node" x="370" y="236" width="260" height="100" rx="10"/>
+  <text class="title" x="392" y="268">hermes</text>
+  <text class="key" x="392" y="296">cpu</text><text class="val" x="432" y="296">threadripper pro</text>
+  <text class="key" x="392" y="318">gpu</text><text class="val" x="432" y="318">rtx 4000 ada</text>
+  <circle class="ok" cx="606" cy="262" r="4"/>
+  <circle class="rok" cx="606" cy="262" r="4" stroke-width="1.2"><animate attributeName="r" values="4;12" dur="2.8s" begin="-0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.8s" begin="-0.9s" repeatCount="indefinite"/></circle>
+
+  <!-- orion -->
+  <rect class="node" x="680" y="236" width="260" height="100" rx="10"/>
+  <text class="title" x="702" y="268">orion</text>
+  <text class="key" x="702" y="296">cpu</text><text class="val" x="742" y="296">core i5-14600</text>
+  <text class="key" x="702" y="318">gpu</text><text class="val" x="742" y="318">integrated</text>
+  <circle class="ok" cx="916" cy="262" r="4"/>
+  <circle class="rok" cx="916" cy="262" r="4" stroke-width="1.2"><animate attributeName="r" values="4;12" dur="2.8s" begin="-1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.8s" begin="-1.8s" repeatCount="indefinite"/></circle>
+
+  <!-- legend on the frame's bottom edge -->
+  <rect class="legend-bg" x="350" y="362" width="300" height="16"/>
+  <text class="label" x="500" y="374" text-anchor="middle"><tspan class="ct">◆</tspan> K3S · TAILSCALE MESH</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphOGFiNmFkOS0wNDM3LTQzMTUtYmMxYi0wZDU1YTlhZmYzMWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOtrEO/KlVH4MprGvBHczQEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1YmFjN2ZlOS02ZDJiLTRjNmMtOTJkNS0zZjY4ZTAwYTQzNTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNod/A7qxeNjGGdvL+GdMXo4wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMgTKMqtHmgwesZxYddodiMRE3W5fZrhLcVqQmtW/v4ykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaP/L92Ooht895ZjJrDPjU2MAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIK70OH0+Yz0qlLz4uQEoKvOiDa5k3EU9A4rKmaFy+gkEZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSFaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE4YWI2YWQ5LTA0MzctNDMxNS1iYzFiLTBkNTVhOWFmZjMxZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE3NGFmNmEwLTZiYzItNDUyMi1iMjBmLThlOTU5NTQwMjQ4MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAyBMoyq0eaDB6xnFh12h2IxETdbl9muEtxWpCa1b+/jKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfDqN7M5yPXuANxcr9/2fD6dUcmeLwMzK7PalEzjW+rqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggq4B9Lr/SNbqddGAIpq59/k6mRi273Y/uhGbaN8uRh0N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQANn2MHMEaYw72jMbqyZK35M2FtbYc7EUFh3vkgnKWKfaI9cT6/5WuyiAJYIFBzOAhyRu5Dir0GDEAvc1GpqWtU=</c2pa:manifest></metadata></svg>
